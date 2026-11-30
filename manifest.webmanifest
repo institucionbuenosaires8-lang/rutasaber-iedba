@@ -1,0 +1,17 @@
+{
+  "name": "Ruta Saber · IED Buenos Aires",
+  "short_name": "Ruta Saber",
+  "description": "Plataforma de práctica para las pruebas Saber de la IED Buenos Aires (Barranquilla).",
+  "lang": "es-CO",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b1d",
+  "theme_color": "#070b1d",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
