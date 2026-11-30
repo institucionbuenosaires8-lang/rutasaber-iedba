@@ -42400,7 +42400,7 @@ function leerLS() { try { return JSON.parse(localStorage.getItem(LS) || '{}') ||
 function escribirLS(o) { MEM = o; try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) { } }
 let DB = leerLS(); DB.cuentas = DB.cuentas || {}; DB.cola = DB.cola || {};
 function guardarDB() { escribirLS(DB); }
-function aplicarTema() { let t = DB.tema || 'neon'; if (t === 'auto') t = 'neon'; document.documentElement.dataset.tema = t; }
+function aplicarTema() { let t = DB.tema || 'claro'; if (t === 'auto') t = 'claro'; document.documentElement.dataset.tema = t; }
 aplicarTema();
 const I18N_EN = {
 // código de ingreso del colegio
@@ -43502,7 +43502,7 @@ function vProgreso() {
     <div class="ajuste" style="border:0"><span>Modo calma (sin sonidos ni animaciones)</span><input type="checkbox" id="a-calma"></div></div>`;
   h += `
     <div class="caja"><h3>⚙️ Ajustes</h3><label for="meta">Meta diaria</label><select id="meta">${[10, 20, 30, 50, 80].map(m => `<option value="${m}" ${S.meta === m ? 'selected' : ''}>${m} puntos al día</option>`).join('')}</select>
-    <label for="tema">Apariencia</label><select id="tema"><option value="neon">Futurista (videojuego)</option><option value="claro">Clara</option><option value="oscuro">Oscura</option></select>
+    <label for="tema">Apariencia</label><select id="tema"><option value="claro">Clara</option><option value="oscuro">Oscura</option><option value="neon">Futurista (videojuego)</option></select>
     <label for="lang">Idioma / Language</label><select id="lang" class="no-tr"><option value="es">🇪🇸 Español</option><option value="en">🇬🇧 English</option></select>
     <p class="nota" style="text-align:left;margin-top:12px">Curso ${esc(S.curso)} · Lista ${S.lista} · ${esc(S.apodo)}${(DB.cola[S.id] || []).length ? ' · ' + DB.cola[S.id].length + ' registros por enviar' : ''}</p>
     <div class="dos"><button class="btn borde peq" id="sync">Sincronizar</button><button class="btn rojo peq" id="salir">Cerrar sesión</button></div></div>`;
@@ -43510,7 +43510,7 @@ function vProgreso() {
   const mio = S.aj || {}; $('#a-letra').value = A.letra || 'normal'; ['facil', 'voz', 'contraste', 'calma', 'audio', 'lf'].forEach(k => { $('#a-' + k).checked = !!A[k]; });
   const guardarAj = () => { S.aj = { letra: $('#a-letra').value, facil: $('#a-facil').checked, lf: $('#a-lf').checked, voz: $('#a-voz').checked, audio: $('#a-audio').checked, contraste: $('#a-contraste').checked, calma: $('#a-calma').checked }; guardarEstado(); aplicarAjustes(); };
   ['#a-letra', '#a-facil', '#a-lf', '#a-voz', '#a-audio', '#a-contraste', '#a-calma'].forEach(x => $(x).onchange = guardarAj); void mio;
-  $('#tema').value = (DB.tema && DB.tema !== 'auto') ? DB.tema : 'neon';
+  $('#tema').value = (DB.tema && DB.tema !== 'auto') ? DB.tema : 'claro';
   $('#tema').onchange = e => { DB.tema = e.target.value; guardarDB(); aplicarTema(); };
   $('#lang').value = LANG; $('#lang').onchange = e => cambiarIdioma(e.target.value);
   $('#meta').onchange = e => { S.meta = +e.target.value; guardarEstado(); sincronizar(); };
@@ -43810,6 +43810,23 @@ window.RutaSaber.ext = { S: () => S, SES: () => SES, UI: () => UI, DB: () => DB,
 .hoja-inf{max-width:760px;margin:0 auto 40px;color:#111;background:#fff;font-size:15px;line-height:1.45;text-align:left}
 .hoja-inf h2,.hoja-inf h3{color:#111;margin:14px 0 4px}
 .inf-t{width:100%;border-collapse:collapse;margin:12px 0}.inf-t td{border:1px solid #bbb;padding:5px 8px}.inf-t td:last-child{width:34%}
+.x-latex{max-width:780px;margin:0 auto 40px;color:#000;background:#fff;font-family:"Latin Modern Roman","CMU Serif","Cambria","Georgia","Times New Roman",serif;font-size:11.5pt;line-height:1.4;text-align:justify;hyphens:auto}
+.x-latex .cab{display:flex;gap:16px;align-items:center;border-bottom:1.5pt solid #000;padding-bottom:10px;margin-bottom:14px}
+.x-latex .cab img,.x-latex .cab svg{width:78px;height:auto;flex:none}
+.x-latex .cab .t1{font-variant:small-caps;font-size:13pt;letter-spacing:.3px}
+.x-latex h1{font-size:17pt;font-weight:700;margin:2px 0;text-align:left;color:#000}
+.x-latex h2{font-size:13pt;font-weight:700;margin:20px 0 6px;color:#000;text-align:left}
+.x-latex .meta{font-size:10.5pt;color:#222}
+.x-latex table{border-collapse:collapse;width:100%;margin:6px 0 4px;font-size:10pt;font-variant-numeric:tabular-nums;page-break-inside:auto}
+.x-latex tr{page-break-inside:avoid}
+.x-latex thead tr{border-top:1.2pt solid #000;border-bottom:.6pt solid #000}
+.x-latex tbody tr:last-child{border-bottom:1.2pt solid #000}
+.x-latex th{font-weight:700;text-align:left;padding:4px 6px;color:#000;background:none}
+.x-latex td{padding:3px 6px;text-align:left;border:0;color:#000}
+.x-latex .n{text-align:right}
+.x-latex .cap{font-size:9.5pt;color:#333;text-align:center;margin:2px 0 10px}
+.x-latex .pie{margin-top:24px;border-top:.6pt solid #000;padding-top:6px;font-size:9pt;color:#333;text-align:left}
+@media print{@page{size:letter;margin:2cm 2cm 2.2cm;@bottom-center{content:counter(page) " / " counter(pages);font-family:serif;font-size:9pt}}.x-latex{max-width:none;margin:0}.x-latex h2{page-break-after:avoid}}
 @media print{body>*:not(.x-impr){display:none!important}.x-impr{position:static;overflow:visible;padding:0}.x-impr-barra{display:none}.hoja-inf{page-break-after:always;margin:0 auto}}
 </style>
 <script id="ruta-saber-ext">
@@ -43981,6 +43998,14 @@ function local(accion, d) {
   if (accion === 'crearCurso') { DB.listas[d.curso] = DB.listas[d.curso] || {}; guardar(); return { ok: 1 }; }
   if (accion === 'agregarEstudiantes') { const Ls = DB.listas[d.curso] = DB.listas[d.curso] || {}; Object.keys(d.nombres || {}).forEach(k => { Ls[+k] = d.nombres[k]; }); guardar(); return { ok: 1, agregados: Object.keys(d.nombres || {}).length }; }
   if (accion === 'quitarDeLista') { const Ls = DB.listas[d.curso] || {}; delete Ls[d.lista]; guardar(); return { ok: 1 }; }
+  if (accion === 'eliminarCurso') {
+    const cu = String(d.curso || '').toUpperCase(); if (String(d.confirmar || '').trim().toUpperCase() !== cu) throw new Error(L('Para confirmar escriba el código del curso: ', 'To confirm, type the class code: ') + cu);
+    let n = 0; DB.cursosEliminados = DB.cursosEliminados || [];
+    const copia = { curso: cu, fecha: new Date().toISOString(), lista: DB.listas[cu] || {}, cuentas: {} };
+    Object.keys(DB.cuentas || {}).forEach(k => { const e = (DB.cuentas[k] || {}).estado; if (e && String(e.curso).toUpperCase() === cu) { copia.cuentas[k] = DB.cuentas[k]; delete DB.cuentas[k]; n++; } });
+    delete DB.listas[cu]; DB.cursosEliminados.push(copia); guardar();
+    return { ok: 1, curso: cu, estudiantes: n, lista: true };
+  }
   if (accion === 'guardarClase') { const c = Object.assign({}, d.clase); c.id = c.id || 'CL' + Date.now(); DB.clasesLocal = DB.clasesLocal.filter(x => x.id !== c.id).concat([c]); guardar(); return { ok: 1, id: c.id }; }
   if (accion === 'clasesCurso') return { clases: DB.clasesLocal.filter(c => c.curso === d.curso && c.fecha >= sumarDias(hoy(), -60)).sort((a, b) => b.fecha.localeCompare(a.fecha)) };
   if (accion === 'borrarClase') { DB.clasesLocal = DB.clasesLocal.filter(c => c.id !== d.id); guardar(); return { ok: 1 }; }
@@ -44103,7 +44128,7 @@ function cargarClasesEstudiante() {
 /* ================= 5. Componentes compartidos por docentes y directivos ================= */
 /* --- 5.1 Cursos y estudiantes --- */
 function pintarCursos(c, cursoIni) {
-  const grados = [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+  const grados = [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], esDir = !!(X.DOC() || {}).directivo;
   c.classList.add('no-tr');
   c.innerHTML = `<div class="caja"><h3>➕ ${L('Crear un curso', 'Create a class')}</h3><p class="nota" style="text-align:left">${L('El curso queda disponible de inmediato para el panel docente y para que sus estudiantes se registren con grado y grupo.', 'The class is available right away in the teacher dashboard, and its students can register with their grade and group.')}</p>
     <div class="dos"><div><label for="xg">${L('Grado', 'Grade')}</label><select id="xg">${grados.map(g => `<option value="${g}">${esc(nomGrado(g))}</option>`).join('')}</select></div><div><label for="xgp">${L('Grupo', 'Group')}</label><select id="xgp">${['A', 'B', 'C', 'D', 'E'].map(l => `<option value="${l}">${l}</option>`).join('')}</select></div></div>
@@ -44125,7 +44150,17 @@ function pintarCursos(c, cursoIni) {
         <h3 style="margin:16px 0 6px">➕ ${L('Agregar un estudiante', 'Add a student')}</h3><div class="dos"><div><label for="xn">${L('N.° de lista', 'Roll number')}</label><input id="xn" inputmode="numeric" maxlength="2" value="${sig < 100 ? sig : ''}"></div><div><label for="xnom">${L('Nombre completo', 'Full name')}</label><input id="xnom" maxlength="60" placeholder="${L('Ej.: Valentina Pérez Gómez', 'E.g.: Valentina Pérez Gómez')}"></div></div>
         <div style="height:8px"></div><button class="btn" id="xAgregar">${L('Agregar a', 'Add to')} ${esc(nomCurso(curso))}</button>
         <details style="margin-top:12px"><summary style="font-weight:800;cursor:pointer">📋 ${L('Agregar varios a la vez (pegar desde Excel)', 'Add several at once (paste from Excel)')}</summary><p class="nota" style="text-align:left">${L('Una línea por estudiante: número y nombre (por ejemplo «31 Andrés Gómez Ruiz»). Se suman a la lista sin borrar a los que ya están.', 'One line per student: number and name (for example "31 Andrés Gómez Ruiz"). They are added to the list without removing anyone.')}</p><textarea id="xVarios" rows="6" style="${btxt}"></textarea><div style="height:8px"></div><button class="btn borde" id="xAgregarV">${L('Agregar estos estudiantes', 'Add these students')}</button></details>
-        <p class="nota" style="text-align:left;margin-top:10px">${L('Quitar a alguien de la lista no borra su progreso: solo impide que ese número se registre de nuevo. Para trasladar a un estudiante, agréguelo en el curso nuevo; al entrar con el grupo nuevo empieza su registro allí.', 'Removing someone from the list does not delete their progress: it only stops that number from registering again. To move a student, add them to the new class; when they sign in with the new group, their record starts there.')}</p>`;
+        <p class="nota" style="text-align:left;margin-top:10px">${L('Quitar a alguien de la lista no borra su progreso: solo impide que ese número se registre de nuevo. Para trasladar a un estudiante, agréguelo en el curso nuevo; al entrar con el grupo nuevo empieza su registro allí.', 'Removing someone from the list does not delete their progress: it only stops that number from registering again. To move a student, add them to the new class; when they sign in with the new group, their record starts there.')}</p>
+        ${esDir ? `<details style="margin-top:14px;border:2px solid var(--rojo);border-radius:12px;padding:8px 12px"><summary style="font-weight:800;cursor:pointer;color:var(--rojo)">🗑️ ${L('Eliminar el curso', 'Delete the class')} ${esc(nomCurso(curso))}</summary>
+          <p class="nota" style="text-align:left">${L(`Se borran la lista del curso y las cuentas de sus <b>${reg.size}</b> estudiantes registrados, con su progreso. Los informes de actividades anteriores se conservan. ${enPrueba() ? 'En el modo de prueba se guarda una copia en este equipo.' : 'Antes de borrar se guarda una copia completa de la hoja en Drive (carpeta «Ruta Saber - Copias de seguridad»), desde la que se puede recuperar.'}`, `This deletes the class list and the accounts of its <b>${reg.size}</b> registered students, with their progress. Earlier activity reports are kept. ${enPrueba() ? 'In test mode a copy is kept on this device.' : 'Before deleting, a full copy of the sheet is saved in Drive (folder "Ruta Saber - Copias de seguridad"), from which it can be recovered.'}`)}</p>
+          <label for="xElimConf">${L('Para confirmar, escriba el código del curso:', 'To confirm, type the class code:')} <b>${esc(curso)}</b></label><input id="xElimConf" maxlength="6" autocomplete="off">
+          <div style="height:8px"></div><button class="btn" id="xElim" style="background:var(--rojo);border-color:var(--rojo);box-shadow:0 4px 0 #b91c1c">${L('Eliminar definitivamente', 'Delete permanently')}</button></details>` : ''}`;
+      if (esDir) $('#xElim').onclick = () => {
+        const conf = $('#xElimConf').value.trim().toUpperCase(); if (conf !== curso) return toast(L('Escriba exactamente el código del curso: ', 'Type the class code exactly: ') + curso);
+        $('#xElim').disabled = true; $('#xElim').textContent = L('Eliminando…', 'Deleting…');
+        llamar('eliminarCurso', { curso, confirmar: conf }).then(r => { toast(L(`Curso ${nomCurso(curso)} eliminado (${r.estudiantes || 0} cuentas de estudiantes).`, `Class ${nomCurso(curso)} deleted (${r.estudiantes || 0} student accounts).`), 5000); cargarCursos(); })
+          .catch(e => { toast(L('No se pudo eliminar. ', 'Could not delete. ') + errServidor(e), 5000); const b = $('#xElim'); if (b) { b.disabled = false; b.textContent = L('Eliminar definitivamente', 'Delete permanently'); } });
+      };
       $('#xAgregar').onclick = () => { const n = parseInt($('#xn').value, 10), nom = $('#xnom').value.trim().replace(/\s+/g, ' ');
         if (!(n > 0 && n < 100)) return toast(L('Escriba un número de lista entre 1 y 99.', 'Type a roll number between 1 and 99.')); if (nom.length < 5 || !/\s/.test(nom)) return toast(L('Escriba el nombre y el apellido.', 'Type the first and last name.'));
         if (Ls[n] && !confirm(L(`El número ${n} ya es de ${Ls[n]}. ¿Reemplazarlo por ${nom}?`, `Number ${n} already belongs to ${Ls[n]}. Replace with ${nom}?`))) return;
@@ -44185,6 +44220,7 @@ function mostrarInforme(box, r, desde, hasta, curso) {
     <div class="caja"><h3>${L('Actividades por tipo', 'Activities by type')}</h3>${Object.keys(porTipo).sort((a, b) => porTipo[b] - porTipo[a]).map(t => `<span class="x-pill">${esc(nombreTipo(t))}: ${porTipo[t]}</span>`).join('') || `<p class="nota">${L('No hay actividades en este período.', 'There are no activities in this period.')}</p>`}</div>
     <div class="caja"><h3>${L('Por curso', 'By class')}</h3><div class="x-scroll"><table class="x-tabla"><thead><tr><th>${L('Curso', 'Class')}</th><th class="n">${L('En lista', 'On list')}</th><th class="n">${L('Registrados', 'Registered')}</th><th class="n">${L('Con actividad', 'Active')}</th><th class="n">${L('Actividades', 'Activities')}</th><th class="n">${L('Minutos', 'Minutes')}</th><th class="n">${L('Retos', 'Challenges')}</th><th class="n">${L('Aciertos', 'Correct')}</th></tr></thead><tbody>
     ${cursosT.map(cu => { const p = porCurso[cu]; return `<tr><td>${esc(nomCurso(cu))}</td><td class="n">${p.lista}</td><td class="n">${p.reg}</td><td class="n">${p.activos}</td><td class="n">${p.act}</td><td class="n">${p.min}</td><td class="n">${p.reto}</td><td class="n">${sem(pctN(p.ok, p.tot))}</td></tr>`; }).join('')}</tbody></table></div></div>
+    <div class="caja"><h3>📄 ${L('Informe en PDF', 'PDF report')}</h3><p class="nota" style="text-align:left">${L('Un documento formal con el escudo del colegio: resumen, uso por curso, aciertos por competencia, resumen por estudiante y estudiantes sin actividad. En la ventana de impresión elija «Guardar como PDF».', 'A formal document with the school crest: summary, use by class, results by skill, summary by student and students with no activity. In the print window choose "Save as PDF".')}</p><button class="btn" id="xPDF">📄 ${L('Descargar informe en PDF', 'Download PDF report')}</button></div>
     <div class="caja"><h3>${L('Descargar para Excel', 'Download for Excel')}</h3><div class="x-acc">
       <button class="btn borde peq" id="xD1">📄 ${L('Todas las actividades (detalle)', 'All activities (detail)')}</button><button class="btn borde peq" id="xD2">👤 ${L('Resumen por estudiante', 'Summary by student')}</button>
       <button class="btn borde peq" id="xD3">🏫 ${L('Resumen por curso', 'Summary by class')}</button><button class="btn borde peq" id="xD4">🎯 ${L('Aciertos por área y competencia', 'Correct answers by subject and skill')}</button>
@@ -44196,6 +44232,35 @@ function mostrarInforme(box, r, desde, hasta, curso) {
   $('#xD3').onclick = () => X.descargarCSV(`${L('resumen-cursos', 'summary-classes')}-${sufijo}.csv`, [L(['Curso', 'En la lista', 'Registrados', 'Con actividad en el período', '% de la lista con actividad', 'Actividades', 'Minutos', 'Retos Saber', 'Clases recuperadas', '% de aciertos'], ['Class', 'On the list', 'Registered', 'Active in the period', '% of the list active', 'Activities', 'Minutes', 'Saber challenges', 'Classes made up', '% correct'])].concat(cursosT.map(cu => { const p = porCurso[cu]; return [cu, p.lista, p.reg, p.activos, p.lista ? Math.round(p.activos / p.lista * 100) : '', p.act, p.min, p.reto, p.recup, p.tot ? Math.round(p.ok / p.tot * 100) : '']; })));
   $('#xD4').onclick = () => X.descargarCSV(`${L('competencias', 'skills')}-${sufijo}.csv`, [L(['Curso', 'Área', 'Competencia', 'Aciertos', 'Preguntas', '% de aciertos', 'Referencia Saber 11 2026 (% de aciertos)'], ['Class', 'Subject', 'Skill', 'Correct', 'Questions', '% correct', 'Saber 11 2026 reference (% correct)'])].concat(Object.keys(porComp).sort().map(k => { const [cu, a, comp] = k.split('|'), v = porComp[k], lb = lineaBase(a, comp); return [cu, nArea(a), nombreComp(a, comp), v[0], v[1], v[1] ? Math.round(v[0] / v[1] * 100) : '', lb === null ? '' : lb]; })));
   $('#xD5').onclick = () => X.descargarCSV(`${L('sin-actividad', 'no-activity')}-${sufijo}.csv`, [L(['Curso', 'N.° lista', 'Estudiante', 'Situación'], ['Class', 'Roll no.', 'Student', 'Status'])].concat(sinAct));
+  $('#xPDF').onclick = () => {
+    const fechaL = f => { const d = new Date(String(f).slice(0, 10) + 'T12:00:00'); return isNaN(d) ? f : d.toLocaleDateString(EN ? 'en-US' : 'es-CO', { day: 'numeric', month: 'long', year: 'numeric' }); };
+    const tabla = (cab, filas, num, vacio) => filas.length ? `<table><thead><tr>${cab.map((h, i) => `<th${num.indexOf(i) >= 0 ? ' class="n"' : ''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map((x, i) => `<td${num.indexOf(i) >= 0 ? ' class="n"' : ''}>${esc(x === null || x === undefined ? '' : String(x))}</td>`).join('')}</tr>`).join('')}</tbody></table>` : `<p>${esc(vacio)}</p>`;
+    let sec = 0; const H = t => `<h2>${++sec}.&nbsp;&nbsp;${esc(t)}</h2>`;
+    const okT = Object.values(porEst).reduce((a, s) => a + s.ok, 0), totT = Object.values(porEst).reduce((a, s) => a + s.tot, 0);
+    const pctT = (a, b) => b ? Math.round(a / b * 100) + (EN ? '%' : ' %') : '—';
+    const quien = (X.DOC() || {}).nombre || '';
+    const html = `<article class="x-latex">
+      <div class="cab">${X.escudo(78) || ''}<div><div class="t1">${esc(X.COLEGIO)}</div><h1>${L('Informe de uso de la plataforma Ruta Saber', 'Ruta Saber platform usage report')}</h1>
+        <div class="meta">${L('Período', 'Period')}: ${esc(fechaL(desde))} ${L('a', 'to')} ${esc(fechaL(hasta))} · ${L('Curso', 'Class')}: ${esc(curso ? nomCurso(curso) : L('todos los cursos', 'all classes'))}<br>${L('Fecha del informe', 'Report date')}: ${esc(fechaL(hoy()))}${quien ? ' · ' + L('Elaborado por', 'Prepared by') + ': ' + esc(quien) : ''}</div></div></div>
+      ${r.prueba || enPrueba() ? `<p><i>${L('Modo de prueba: solo se incluyen las actividades hechas en este dispositivo.', 'Test mode: only activities done on this device are included.')}</i></p>` : ''}${r.truncado ? `<p><i>${L('El período tiene más de 40.000 registros: el informe incluye los primeros 40.000.', 'The period has more than 40,000 records: the report includes the first 40,000.')}</i></p>` : ''}
+      ${H(L('Resumen general', 'General summary'))}
+      ${tabla([L('Indicador', 'Indicator'), L('Valor', 'Value')], [[L('Actividades registradas', 'Activities recorded'), ev.length], [L('Estudiantes con actividad', 'Students with activity'), activos], [L('Minutos de práctica', 'Minutes of practice'), totMin], [L('Porcentaje de aciertos', 'Percentage correct'), pctT(okT, totT)], [L('Estudiantes de las listas sin actividad', 'Students on the lists with no activity'), sinAct.length]], [1], '')}
+      ${H(L('Actividades por tipo', 'Activities by type'))}
+      ${tabla([L('Tipo de actividad', 'Activity type'), L('Cantidad', 'Count')], Object.keys(porTipo).sort((a, b) => porTipo[b] - porTipo[a]).map(t => [nombreTipo(t), porTipo[t]]), [1], L('No hay actividades en este período.', 'There are no activities in this period.'))}
+      ${H(L('Uso por curso', 'Use by class'))}
+      ${tabla([L('Curso', 'Class'), L('En lista', 'On list'), L('Registrados', 'Registered'), L('Con actividad', 'Active'), L('Actividades', 'Activities'), L('Minutos', 'Minutes'), L('Retos', 'Challenges'), L('Aciertos', 'Correct')], cursosT.map(cu => { const p = porCurso[cu]; return [nomCurso(cu), p.lista, p.reg, p.activos, p.act, p.min, p.reto, pctT(p.ok, p.tot)]; }), [1, 2, 3, 4, 5, 6, 7], L('No hay cursos con datos.', 'There are no classes with data.'))}
+      ${H(L('Aciertos por área y competencia', 'Results by subject and skill'))}
+      ${tabla([L('Curso', 'Class'), L('Área', 'Subject'), L('Competencia', 'Skill'), L('Preguntas', 'Questions'), L('Aciertos', 'Correct'), L('Saber 11 2026', 'Saber 11 2026')], Object.keys(porComp).sort().map(k => { const [cu, a, comp] = k.split('|'), v = porComp[k], lb = lineaBase(a, comp); return [nomCurso(cu), nArea(a), nombreComp(a, comp), v[1], pctT(v[0], v[1]), lb === null ? '—' : lb + (EN ? '%' : ' %')]; }), [3, 4, 5], L('No hay respuestas por competencia en este período.', 'There are no answers by skill in this period.'))}
+      <p class="cap">${L('La columna Saber 11 2026 es el porcentaje de aciertos del colegio en el informe oficial (100 menos el %PRI). Es solo una referencia: las preguntas de la plataforma no son las del ICFES.', 'The Saber 11 2026 column is the school\'s percentage correct in the official report (100 minus %PRI). It is only a reference: the platform questions are not ICFES questions.')}</p>
+      ${H(L('Resumen por estudiante', 'Summary by student'))}
+      ${tabla([L('Curso', 'Class'), L('N.°', 'No.'), L('Estudiante', 'Student'), L('Días', 'Days'), L('Actividades', 'Activities'), L('Minutos', 'Minutes'), L('Aciertos', 'Correct'), L('Última actividad', 'Last activity')], Object.keys(porEst).sort((a, b) => porEst[a].curso.localeCompare(porEst[b].curso) || porEst[a].n - porEst[b].n).map(id => { const s = porEst[id]; return [nomCurso(s.curso), s.n, nomDe(id), s.dias.size, s.act, Math.round(s.seg / 60), pctT(s.ok, s.tot), s.ult]; }), [1, 3, 4, 5, 6], L('Ningún estudiante tuvo actividad en este período.', 'No student had activity in this period.'))}
+      ${H(L('Estudiantes sin actividad', 'Students with no activity'))}
+      ${tabla([L('Curso', 'Class'), L('N.°', 'No.'), L('Estudiante', 'Student'), L('Situación', 'Status')], sinAct.map(x => [nomCurso(x[0]), x[1], x[2], x[3]]), [1], L('Todos los estudiantes de las listas tuvieron actividad.', 'Every student on the lists had activity.'))}
+      <div class="pie">${L('Informe generado por la plataforma Ruta Saber', 'Report generated by the Ruta Saber platform')} · ${esc(X.COLEGIO)} · ${esc(fechaL(hoy()))}</div></article>`;
+    mostrarImpresion(html);
+    const b = document.querySelector('.x-impr #xImp');
+    if (b) { b.textContent = '📄 ' + L('Guardar como PDF o imprimir', 'Save as PDF or print'); b.onclick = () => { const t0 = document.title; document.title = L('Informe de uso Ruta Saber', 'Ruta Saber usage report') + ' - ' + sufijo; window.print(); setTimeout(() => { document.title = t0; }, 1500); }; }
+  };
 }
 
 /* --- 5.3 Prioridades Saber del curso (docentes) --- */
@@ -44262,6 +44327,14 @@ function pintarTabExt() {
   if (DP.tab === 'xsimulacros') return pintarSimulacros(c);
   if (DP.tab === 'xfamilias') return pintarFamilias(c);
 }
+/* Botón de apariencia (clara u oscura) para los paneles de docentes y directivos. Se recuerda en este equipo. */
+function botonTema(ref) {
+  if (!ref || $('#xTema')) return;
+  const DB = X.DB(), actual = () => document.documentElement.dataset.tema || 'claro';
+  const rot = () => actual() === 'claro' ? '🌙 ' + L('Oscura', 'Dark') : '☀️ ' + L('Clara', 'Light');
+  ref.insertAdjacentHTML('beforebegin', `<button class="lnk no-tr" id="xTema" style="margin-right:12px" title="${L('Cambiar la apariencia', 'Change the appearance')}">${rot()}</button>`);
+  $('#xTema').onclick = () => { DB.tema = actual() === 'claro' ? 'oscuro' : 'claro'; document.documentElement.dataset.tema = DB.tema; try { localStorage.setItem('ruta-saber-v1', JSON.stringify(DB)); } catch (e) { } $('#xTema').textContent = rot(); };
+}
 function esperarDatos(prev, cb, n) { n = n || 0; const DP = X.DP(); if ((DP.datos && DP.datos !== prev) || n > 60) return cb(); setTimeout(() => esperarDatos(prev, cb, n + 1), 150); }
 function panelDocente() {
   const tab = $('#dtab'); if (!tab || tab.dataset.ext) return; tab.dataset.ext = '1';
@@ -44270,6 +44343,7 @@ function panelDocente() {
   tab.addEventListener('change', () => { const c = $('#dcont'); if (c) c.classList.remove('no-tr'); if (esTabExt(tab.value)) pintarTabExt(); });
   const cur = $('#dcur'); if (cur) cur.addEventListener('change', () => { if (esTabExt(X.DP().tab)) { const prev = X.DP().datos; esperarDatos(prev, pintarTabExt); } });
   const ar = $('#dar'); if (ar) ar.addEventListener('change', () => { if (esTabExt(X.DP().tab)) pintarTabExt(); });
+  botonTema($('#dsalir'));
   const D = X.DOC(); if (D && D.directivo) { const sal = $('#dsalir'); if (sal && !$('#xVolverDir')) sal.insertAdjacentHTML('beforebegin', `<button class="lnk no-tr" id="xVolverDir" style="margin-right:12px">⬅ ${L('Panel directivo', 'Leadership dashboard')}</button>`); const v = $('#xVolverDir'); if (v) v.onclick = () => vDirPanel(); }
 }
 
@@ -44303,6 +44377,7 @@ function vDirPanel() {
   X.colorArea('mat');
   X.pintar(`<div class="top no-tr">${X.escudo(40)}<div style="flex:1;font-weight:900">Ruta Saber · ${L('Rectoría y coordinación', 'Principal and coordinators')}<br><small style="font-weight:700;color:var(--tenue)">🏫 ${esc(DIR.nombre)} · ${esc(cargoTxt(DIR.cargo))}</small></div><button class="lnk" id="xdSalir">${L('Salir', 'Exit')}</button></div>
     <main id="main" class="no-tr" style="padding-bottom:40px"><label for="xdtab">${L('Sección', 'Section')}</label><select id="xdtab">${TABS_DIR.map(t => `<option value="${t[0]}" ${DIRTAB === t[0] ? 'selected' : ''}>${t[1]}</option>`).join('')}</select><div style="height:14px"></div><div id="xdcont"></div></main>`, 'docente');
+  botonTema($('#xdSalir'));
   $('#xdSalir').onclick = () => { DIR = null; X.setDOC(null); X.vIngreso(); };
   $('#xdtab').onchange = e => { DIRTAB = e.target.value; pintarDir(); };
   pintarDir();
